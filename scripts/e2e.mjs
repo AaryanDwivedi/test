@@ -1,11 +1,25 @@
-// Runs the Playwright specs against `next start`, and always stops the server.
+// Runs the Playwright specs against `next start` on a free port, and always stops the server.
 // Playwright's own webServer option can't kill `next start` on Windows, so the
 // run never exits there. Owning the server here works on Windows, macOS and Linux.
 import { spawn, spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
+import { createServer } from "node:net";
 
-const port = 3000;
+// Ask the OS for a free port, so several runs (one per worktree) can go at once.
+function getFreePort() {
+  return new Promise((resolve, reject) => {
+    const probe = createServer();
+    probe.once("error", reject);
+    probe.listen(0, () => {
+      const { port } = probe.address();
+      probe.close(() => resolve(port));
+    });
+  });
+}
+
+const port = await getFreePort();
 const url = `http://localhost:${port}`;
+console.log(`e2e: using ${url}`);
 const nextBin = createRequire(import.meta.url).resolve("next/dist/bin/next");
 const playwrightCli = createRequire(import.meta.url).resolve("@playwright/test/cli");
 
@@ -45,6 +59,7 @@ try {
   await waitForServer(120_000);
   const result = spawnSync(process.execPath, [playwrightCli, "test", ...process.argv.slice(2)], {
     stdio: "inherit",
+    env: { ...process.env, E2E_PORT: String(port) },
   });
   exitCode = result.status ?? 1;
 } catch (error) {
