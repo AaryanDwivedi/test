@@ -1,0 +1,8 @@
+[
+  { "id": "h1", "text": "Drink a glass of water when you wake up.", "category": "health" },
+  { "id": "h2", "text": "Walk for ten minutes after lunch.", "category": "health" },
+  { "id": "m1", "text": "Pay yourself first: save before you spend.", "category": "money" },
+  { "id": "m2", "text": "Wait 24 hours before any non-essential purchase.", "category": "money" },
+  { "id": "s1", "text": "Study in 25-minute focused blocks with short breaks.", "category": "study" },
+  { "id": "s2", "text": "Test yourself instead of rereading your notes.", "category": "study" }
+]
