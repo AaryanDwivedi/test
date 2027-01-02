@@ -4,7 +4,7 @@ Status values: `todo → claimed → building → review → merged` (or `blocke
 
 | #   | Chunk                         | Owner | Files it owns                                  | Depends on | Acceptance test    | Status |
 |-----|-------------------------------|-------|------------------------------------------------|------------|--------------------|--------|
-| c01 | List all tips from fixture    | Forge | app/api/tips/*, data/tips.json, unit tests for the route | c00 (merged) | e2e/c01.spec.ts | todo |
+| c01 | List all tips from fixture    | Forge | app/api/tips/*, data/tips.json, unit tests for the route | c00 (merged) | e2e/c01.spec.ts | merged |
 | c02 | Filter tips by `?category=`   | Forge | app/api/tips/*, unit tests for the route (contract change) | c01 | e2e/c02.spec.ts | todo |
 
 ## Goal lines
